@@ -1,0 +1,48 @@
+{
+  "reports": [
+    {
+      "id": "LFD-L-DEB4C7",
+      "type": "lost",
+      "item_name": "HP Pavilion Laptop",
+      "category": "Electronics",
+      "colour": "Silver",
+      "brand": "HP",
+      "date_time": "2026-01-05T09:30",
+      "location": "Central Library, 2nd floor reading hall",
+      "description": "HP Pavilion 15 laptop with a blue sticker on the lid and a small dent near the left USB port.",
+      "visible_marks": "blue sticker, dent near USB port",
+      "owner_name": "Aisha Rahman",
+      "contact": "aisha@campus.edu",
+      "status": "Searching",
+      "created_at": "2026-12-10T15:17:57",
+      "photo": null,
+      "fingerprint": "723cbf5a1c448646eb6c6c0b49cbff6f74938b22",
+      "private_clues": [
+        {
+          "label": "What is engraved on the bottom?",
+          "answer": "AR 2023"
+        }
+      ]
+    },
+    {
+      "id": "LFD-F-BDE819",
+      "type": "found",
+      "item_name": "Laptop HP",
+      "category": "Electronics",
+      "colour": "Silver",
+      "brand": "HP",
+      "date_time": "2026-01-05T12:10",
+      "location": "Central Library, 2nd floor reading hall",
+      "description": "Found an HP silver laptop on a study desk by the window. Blue sticker and dent near the USB port.",
+      "visible_marks": "blue sticker on lid, dent near USB port",
+      "owner_name": "Peter Novak",
+      "contact": "peter.novak@campus.edu",
+      "status": "Waiting for Possible Match",
+      "created_at": "2026-12-10T15:17:59",
+      "photo": null,
+      "fingerprint": "a11f63262011eea78b8d2a95b40205130ce9d67b",
+      "private_clues": []
+    }
+  ],
+  "claims": []
+}

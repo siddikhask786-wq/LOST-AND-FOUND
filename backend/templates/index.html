@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost &amp; Found Detective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B5%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-tab="{{ initial_tab or 'home' }}">
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- ================================ NAV ================================ -->
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-icon">🕵️</div>
+    <div>
+      <div class="brand-name">LOST &amp; FOUND <span>DETECTIVE</span></div>
+      <div class="brand-tag">Lost something? Let's find its way home.</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <a class="tab {{ 'active' if initial_tab == 'home' else '' }}" href="/">Home</a>
+    <a class="tab {{ 'active' if initial_tab == 'report-lost' else '' }}" href="/report-lost">Report Lost</a>
+    <a class="tab {{ 'active' if initial_tab == 'report-found' else '' }}" href="/report-found">Report Found</a>
+    <a class="tab {{ 'active' if initial_tab == 'browse' else '' }}" href="/browse">Browse / Search</a>
+    <a class="tab {{ 'active' if initial_tab == 'matches' else '' }}" href="/matches">AI Matches</a>
+  </div>
+  <div id="account" class="account"></div>
+</nav>
+
+<main class="page">
+
+  <!-- banner about demo honesty -->
+  <div class="notice warn" id="ml-banner" hidden>
+    <b>Note:</b> <span id="ml-banner-text"></span>
+  </div>
+
+  <!-- =============================== HOME ================================ -->
+  <section class="panel {{ 'active' if initial_tab == 'home' else '' }}" id="panel-home">
+    <div class="hero">
+      <div>
+        <div class="pill">✨ AI-assisted matching · human verification</div>
+        <h1>Lost something?<br /><span class="grad">Let's find its way home.</span></h1>
+        <p class="lead">
+          Report what you lost, or what you found. The Detective compares every report on name, category,
+          colour, brand, description, location and time — then shows you the best possible matches.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary big" href="/report-lost">🕵️ Report Lost Item</a>
+          <a class="btn big" href="/report-found">📸 Report Found Item</a>
+          <a class="btn ghost big" href="/matches">🔍 View Matches</a>
+        </div>
+      </div>
+      <div class="hero-card glass">
+        <div class="row between"><span class="chip violet">Demo Matching</span><span class="chip">live preview</span></div>
+        <div class="hero-photos">
+          <div class="hp"><img src="https://placehold.co/300x200/8b5cf6/ffffff?text=Lost+item" alt="Lost item" /><span class="tag">Lost</span></div>
+          <div class="hp"><img src="https://placehold.co/300x200/38bdf8/ffffff?text=Found+item" alt="Found item" /><span class="tag blue">Found</span></div>
+        </div>
+        <div class="row between mt">
+          <div><b>Similarity engine</b><div class="dim">text + attributes + timing</div></div>
+          <div class="ring-mini">82%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="stats"></div>
+
+    <h2 class="sec-title">How it <span class="grad">works</span></h2>
+    <div class="flow glass">
+      <div class="fstep"><div class="ficon">📝</div><b>Report lost</b></div><div class="farrow">›</div>
+      <div class="fstep"><div class="ficon">📷</div><b>Report found</b></div><div class="farrow">›</div>
+      <div class="fstep"><div class="ficon">🤖</div><b>AI identify</b></div><div class="farrow">›</div>
+      <div class="fstep"><div class="ficon">📍</div><b>Location match</b></div><div class="farrow">›</div>
+      <div class="fstep"><div class="ficon">🔐</div><b>Verify owner</b></div><div class="farrow">›</div>
+      <div class="fstep"><div class="ficon">🤝</div><b>Safe handover</b></div><div class="farrow">›</div>
+      <div class="fstep"><div class="ficon">🏠</div><b>Returned</b></div>
+    </div>
+
+    <div class="features">
+      <div class="glass feat"><div class="chip violet">🔍</div><h3>Smart Matching</h3><p>Every lost report is compared with every found report using text similarity plus category, colour, brand, location and timing rules.</p></div>
+      <div class="glass feat"><div class="chip blue">🔐</div><h3>Privacy First</h3><p>Your contact details and private identification clues are stored on the server and never shown in public listings.</p></div>
+      <div class="glass feat"><div class="chip green">🧭</div><h3>Location &amp; Time</h3><p>Matches explain whether the places overlap and whether the timeline makes sense — reasons, not just a number.</p></div>
+      <div class="glass feat"><div class="chip amber">🤝</div><h3>Human Verification</h3><p>A match is never treated as proof of ownership. The real owner proves it with hidden clues before any handover.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================ REPORT LOST ============================ -->
+  <section class="panel {{ 'active' if initial_tab == 'report-lost' else '' }}" id="panel-report-lost">
+    <div class="sec-head">
+      <div class="pill">🕵️ Lost something</div>
+      <h2>Report a <span class="grad">Lost Item</span></h2>
+      <p>Private clues are hidden — they will be used to verify whoever claims your item.</p>
+    </div>
+    <div class="glass form-wrap">
+      <form id="form-lost" class="form" enctype="multipart/form-data">
+        <div class="fgrid">
+          <div class="f"><label>Your full name *</label><input name="owner_name" required placeholder="e.g. Aisha Rahman" /></div>
+          <div class="f"><label>Email or phone *</label><input name="contact" required placeholder="kept private" /></div>
+          <div class="f"><label>Item name *</label><input name="item_name" required placeholder="e.g. HP Pavilion Laptop" /></div>
+          <div class="f"><label>Category *</label>
+            <select name="category" required>
+              <option value="">Select…</option>
+              <option>Electronics</option><option>Bags</option><option>Accessories</option>
+              <option>Documents</option><option>Keys</option><option>Clothing</option>
+              <option>Jewellery</option><option>Pets</option><option>Sports Gear</option><option>Other</option>
+            </select>
+          </div>
+          <div class="f"><label>Colour *</label><input name="colour" required placeholder="e.g. Silver" /></div>
+          <div class="f"><label>Brand</label><input name="brand" placeholder="e.g. HP" /></div>
+          <div class="f"><label>Lost date &amp; time *</label><input type="datetime-local" name="date_time" required /></div>
+          <div class="f"><label>Lost location *</label><input name="location" required placeholder="e.g. Central Library, 2nd floor" /></div>
+          <div class="f span2"><label>Photo (optional)</label><input type="file" name="photo" accept="image/*" /></div>
+          <div class="f span2"><label>Detailed description * (min 20 chars)</label><textarea name="description" rows="4" required minlength="20" placeholder="Distinctive details: stickers, dents, contents…"></textarea></div>
+          <div class="f span2"><label>Visible marks</label><input name="visible_marks" placeholder="e.g. blue sticker, dent near USB port" /></div>
+          <div class="f span2">
+            <label>Private identification clues * <span class="hint">one per line, format: question|secret answer</span></label>
+            <textarea name="private_clues" rows="3" required
+              placeholder="What is engraved on the bottom?|AR 2023&#10;What is the wallpaper?|mountains"></textarea>
+          </div>
+        </div>
+        <button id="btn-lost" class="btn primary" type="submit">Submit Lost Report</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================== REPORT FOUND ============================ -->
+  <section class="panel {{ 'active' if initial_tab == 'report-found' else '' }}" id="panel-report-found">
+    <div class="sec-head">
+      <div class="pill">📷 Found something</div>
+      <h2>Report a <span class="grad">Found Item</span></h2>
+      <p>Thank you for helping it find its way home. The owner will still have to verify ownership.</p>
+    </div>
+    <div class="glass form-wrap">
+      <form id="form-found" class="form" enctype="multipart/form-data">
+        <div class="fgrid">
+          <div class="f"><label>Finder's full name *</label><input name="owner_name" required /></div>
+          <div class="f"><label>Email or phone *</label><input name="contact" required placeholder="kept private" /></div>
+          <div class="f"><label>Item name *</label><input name="item_name" required placeholder="e.g. Silver laptop" /></div>
+          <div class="f"><label>Category *</label>
+            <select name="category" required>
+              <option value="">Select…</option>
+              <option>Electronics</option><option>Bags</option><option>Accessories</option>
+              <option>Documents</option><option>Keys</option><option>Clothing</option>
+              <option>Jewellery</option><option>Pets</option><option>Sports Gear</option><option>Other</option>
+            </select>
+          </div>
+          <div class="f"><label>Colour *</label><input name="colour" required /></div>
+          <div class="f"><label>Brand</label><input name="brand" /></div>
+          <div class="f"><label>Found date &amp; time *</label><input type="datetime-local" name="date_time" required /></div>
+          <div class="f"><label>Found location *</label><input name="location" required placeholder="e.g. Riverside Park" /></div>
+          <div class="f span2"><label>Photo (optional)</label><input type="file" name="photo" accept="image/*" /></div>
+          <div class="f span2"><label>Detailed description * (min 20 chars)</label><textarea name="description" rows="4" required minlength="20"></textarea></div>
+          <div class="f span2"><label>Visible identification marks</label><input name="visible_marks" placeholder="marks anyone could see" /></div>
+        </div>
+        <button id="btn-found" class="btn primary" type="submit">Submit Found Report</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================== BROWSE =============================== -->
+  <section class="panel {{ 'active' if initial_tab == 'browse' else '' }}" id="panel-browse">
+    <div class="sec-head">
+      <div class="pill">🗂️ All reports</div>
+      <h2>Browse &amp; <span class="grad">Search</span></h2>
+      <p>Public listings only — contact details stay private on the server.</p>
+    </div>
+    <div class="toolbar">
+      <input id="search-q" placeholder="🔍  Search by item, colour, location…" onkeydown="if(event.key==='Enter')doSearch()" />
+      <button class="btn" onclick="doSearch()">Search</button>
+      <button class="btn ghost" onclick="setFilter('all')">All</button>
+      <button class="btn ghost" onclick="setFilter('lost')">Lost only</button>
+      <button class="btn ghost" onclick="setFilter('found')">Found only</button>
+      <span class="small dim" id="filter-label" style="align-self:center"></span>
+    </div>
+    <div class="cards" id="items"></div>
+  </section>
+
+  <!-- ============================== MATCHES ============================== -->
+  <section class="panel {{ 'active' if initial_tab == 'matches' else '' }}" id="panel-matches">
+    <div class="sec-head">
+      <div class="pill">🤖 Match dashboard</div>
+      <h2>Possible <span class="grad">Matches</span></h2>
+      <p>Every lost↔found pair, scored with visible reasons. A suggestion is never proof of ownership.</p>
+    </div>
+    <div id="matches"></div>
+
+    <div id="claims-block" hidden>
+      <h2 class="sec-title" style="font-size:22px">Claims on my lost items</h2>
+      <p class="dim small center" style="margin:-8px 0 16px">You are the human reviewer: a claim passes only if you approve it.</p>
+      <div id="claims-list" class="col"></div>
+    </div>
+  </section>
+
+  <!-- success modal -->
+  <div class="modal-back" id="modal" hidden>
+    <div class="glass modal">
+      <div class="big-check">✅</div>
+      <h3 id="modal-title">Report submitted</h3>
+      <p class="dim" id="modal-text"></p>
+      <div class="row center">
+        <button class="btn primary" onclick="closeModal()">Nice!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- auth modal (sign in / create account) -->
+  <div class="modal-back" id="auth-modal" hidden>
+    <div class="glass modal">
+      <div class="big-check" id="auth-icon">👤</div>
+      <h3 id="auth-title">Sign in</h3>
+      <div class="auth-form" id="auth-form">
+        <div class="f" id="auth-name-wrap" style="display:none">
+          <label>Full name</label>
+          <input id="auth-name" placeholder="e.g. Aisha Rahman" />
+        </div>
+        <div class="f">
+          <label>Email</label>
+          <input id="auth-email" type="email" placeholder="you@mail.com" />
+        </div>
+        <div class="f">
+          <label>Password <span class="hint">(min 6 characters)</span></label>
+          <input id="auth-password" type="password" placeholder="••••••••" />
+        </div>
+        <div class="dim small" id="auth-error" style="color:#f87171"></div>
+        <div class="row center mt">
+          <button class="btn primary" id="auth-submit" onclick="submitAuth()">Sign in</button>
+        </div>
+        <div class="row center">
+          <button class="btn ghost sm" id="auth-switch" onclick="switchAuth()">Create an account instead</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- claim modal (ownership verification) -->
+  <div class="modal-back" id="claim-modal" hidden>
+    <div class="glass modal">
+      <div class="big-check">🔐</div>
+      <h3>Claim this item</h3>
+      <p class="dim small" id="claim-intro">Answer the owner's private questions. A match is never proof — only correct answers count.</p>
+      <div id="claim-questions" class="claim-q"></div>
+      <div class="dim small" id="claim-error" style="color:#f87171"></div>
+      <div class="row center mt">
+        <button class="btn primary" onclick="submitClaim()">Submit answers</button>
+        <button class="btn ghost" onclick="closeClaim()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div>
+    <b>LOST &amp; FOUND DETECTIVE</b> — Lost something? Let's find its way home.<br />
+    <span class="dim">Flask + scikit-learn + Pillow · hackathon demo · contacts stay private</span>
+  </div>
+  <div class="dim small">© <span id="year"></span> · <a href="/api/items" style="color:#a78bfa">API</a></div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
